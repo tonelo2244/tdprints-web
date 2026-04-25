@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TD Prints — Impresión 3D Profesional | Almaraz, Cáceres</title>
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --ink:      #0c0c0c;
+      --ink2:     #141414;
+      --ink3:     #1c1c1c;
+      --paper:    #f4f4f2;
+      --paper2:   #eaeae8;
+      --white:    #ffffff;
+      --orange:   #ff5200;
+      --orange2:  #ff6a1a;
+      --muted:    #888;
+      --border-d: rgba(255,255,255,.08);
+      --border-l: rgba(0,0,0,.1);
+      --radius:   16px;
+      --radius-lg:28px;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; font-size:16px; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--ink);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display:block; max-width:100%; }
+    a   { text-decoration:none; }
+
+    /* ─── NAVBAR ─── */
+    #nav {
+      position: fixed; top:0; left:0; right:0; z-index:200;
+      display: flex; align-items:center; justify-content:space-between;
+      padding: 24px 60px;
+      transition: background .4s, backdrop-filter .4s, padding .4s, border-color .4s;
+      border-bottom: 1px solid transparent;
+    }
+    #nav.solid {
+      background: rgba(12,12,12,.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 16px 60px;
+      border-color: var(--border-d);
+    }
+
+    .logo {
+      font-size: 1.45rem; font-weight: 900;
+      letter-spacing: -1px; color: var(--white);
+    }
+    .logo em { color: var(--orange); font-style:normal; }
+
+    .nav-links {
+      display:flex; gap:36px; list-style:none;
+      align-items:center;
+    }
+    .nav-links a {
+      font-size: .875rem; font-weight:500;
+      color: rgba(255,255,255,.6);
+      letter-spacing: .2px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--orange);
+      color: var(--white) !important;
+      padding: 10px 22px; border-radius:50px;
+      font-weight:700 !important;
+      transition: background .2s, transform .15s, box-shadow .2s !important;
+    }
+    .nav-cta:hover {
+      background: #e04600 !important;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(255,82,0,.4);
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position:relative; height:100vh; min-height:620px;
+      display:flex; align-items:center; justify-content:center;
+      overflow:hidden;
+    }
+
+    #hero-video {
+      position:absolute; inset:0;
+      width:100%; height:100%; object-fit:cover;
+    }
+
+    .hero-overlay {
+      position:absolute; inset:0;
+      background: linear-gradient(
+        160deg,
+        rgba(0,0,0,.72) 0%,
+        rgba(0,0,0,.38) 55%,
+        rgba(0,0,0,.65) 100%
+      );
+    }
+
+    .hero-body {
+      position:relative; z-index:2;
+      max-width:840px; text-align:center;
+      padding: 0 24px;
+    }
+
+    .hero-chip {
+      display:inline-flex; align-items:center; gap:8px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      backdrop-filter: blur(8px);
+      color: rgba(255,255,255,.9);
+      padding: 7px 18px; border-radius:50px;
+      font-size:.75rem; font-weight:600; letter-spacing:1.8px;
+      text-transform:uppercase; margin-bottom:32px;
+    }
+    .hero-chip span {
+      width:6px; height:6px; background:var(--orange);
+      border-radius:50%; animation:pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:.4; transform:scale(1.4); }
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 7.5vw, 6.5rem);
+      font-weight:900; line-height:.96;
+      letter-spacing: -3px; margin-bottom:28px;
+    }
+    .hero-title em { color:var(--orange); font-style:normal; }
+
+    .hero-desc {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: rgba(255,255,255,.68);
+      max-width:560px; margin:0 auto 44px;
+      line-height:1.7;
+    }
+
+    .hero-actions {
+      display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
+    }
+
+    .btn {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:15px 36px; border-radius:50px;
+      font-weight:700; font-size:.95rem;
+      transition: transform .2s, box-shadow .2s, background .2s;
+      cursor:pointer; border:none; font-family:inherit;
+    }
+    .btn-orange {
+      background:var(--orange); color:var(--white);
+    }
+    .btn-orange:hover {
+      background:#e04600;
+      transform:translateY(-2px);
+      box-shadow:0 12px 32px rgba(255,82,0,.45);
+    }
+    .btn-outline {
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.22);
+      color:var(--white);
+      backdrop-filter:blur(10px);
+    }
+    .btn-outline:hover { background:rgba(255,255,255,.16); transform:translateY(-2px); }
+
+    .hero-scroll {
+      position:absolute; bottom:38px; left:50%;
+      transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:10px;
+      color:rgba(255,255,255,.35); font-size:.68rem;
+      letter-spacing:3px; text-transform:uppercase;
+    }
+    .hero-scroll-bar {
+      width:1px; height:52px;
+      background:linear-gradient(to bottom, rgba(255,255,255,.4), transparent);
+      animation:scrollbar 2.2s ease-in-out infinite;
+    }
+    @keyframes scrollbar {
+      0%   { transform:scaleY(0); transform-origin:top; opacity:1; }
+      50%  { transform:scaleY(1); transform-origin:top; opacity:1; }
+      100% { transform:scaleY(1); transform-origin:bottom; opacity:0; }
+    }
+
+    /* ─── TRUST BAR ─── */
+    .trust-bar {
+      background: var(--ink2);
+      border-bottom:1px solid var(--border-d);
+      padding:52px 60px;
+      display:grid; grid-template-columns:repeat(4,1fr); gap:32px;
+    }
+
+    .trust-item {
+      display:flex; flex-direction:column; align-items:flex-start; gap:14px;
+    }
+    .trust-icon {
+      width:48px; height:48px;
+      background:rgba(255,82,0,.12);
+      border:1px solid rgba(255,82,0,.22);
+      border-radius:14px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.3rem;
+    }
+    .trust-title { font-size:1rem; font-weight:700; line-height:1.2; }
+    .trust-desc  { font-size:.84rem; color:var(--muted); line-height:1.55; }
+
+    /* ─── ABOUT (LIGHT) ─── */
+    #sobre {
+      background: var(--paper);
+      color: var(--ink);
+      padding:120px 60px;
+      display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+    }
+
+    .about-label {
+      font-size:.72rem; letter-spacing:3.5px; text-transform:uppercase;
+      font-weight:700; color:var(--orange); margin-bottom:18px;
+    }
+    .about-title {
+      font-size:clamp(2rem,4.5vw,3.4rem);
+      font-weight:900; letter-spacing:-1.8px; line-height:1.04;
+      color:var(--ink); margin-bottom:24px;
+    }
+    .about-text {
+      font-size:1.05rem; color:#555; line-height:1.75; margin-bottom:36px;
+    }
+
+    .about-stats { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .stat-box {
+      background:var(--white); border:1px solid var(--border-l);
+      border-radius:var(--radius); padding:24px;
+    }
+    .stat-num {
+      font-size:2.4rem; font-weight:900;
+      color:var(--orange); letter-spacing:-2px; line-height:1;
+    }
+    .stat-lbl { font-size:.82rem; color:#777; margin-top:6px; }
+
+    .about-visual {
+      border-radius:var(--radius-lg); overflow:hidden;
+      aspect-ratio:4/3;
+      background:var(--paper2);
+      display:flex; align-items:center; justify-content:center;
+      font-size:6rem;
+    }
+    .about-visual img { width:100%; height:100%; object-fit:cover; }
+
+    /* ─── CATEGORIES (DARK) ─── */
+    #categorias {
+      background:var(--ink); padding:120px 60px;
+    }
+
+    .section-header { margin-bottom:64px; }
+    .section-label {
+      font-size:.72rem; letter-spacing:3.5px; text-transform:uppercase;
+      font-weight:700; color:var(--orange); margin-bottom:16px;
+    }
+    .section-title {
+      font-size:clamp(2rem,4.5vw,3.4rem);
+      font-weight:900; letter-spacing:-1.8px; line-height:1.04;
+    }
+    .section-sub {
+      font-size:1.05rem; color:var(--muted);
+      max-width:520px; line-height:1.72; margin-top:16px;
+    }
+
+    .cat-grid {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+      border-radius:var(--radius-lg); overflow:hidden;
+    }
+
+    .cat-item {
+      position:relative; aspect-ratio:4/3;
+      background:var(--ink3);
+      overflow:hidden; cursor:pointer;
+      display:flex; flex-direction:column;
+      justify-content:flex-end; padding:28px;
+    }
+    .cat-item::before {
+      content:'';
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(0,0,0,.8) 0%, rgba(0,0,0,.1) 60%);
+      transition: opacity .3s;
+    }
+    .cat-item:hover::before { opacity:.5; }
+    .cat-item:hover { transform:scale(1.02); z-index:1; }
+    .cat-item:hover .cat-arrow { transform:translateX(4px); }
+
+    .cat-emoji {
+      position:absolute; top:24px; left:24px;
+      font-size:2rem; z-index:1;
+    }
+
+    .cat-content { position:relative; z-index:1; }
+    .cat-name  { font-size:1.1rem; font-weight:800; margin-bottom:6px; }
+    .cat-count { font-size:.8rem; color:rgba(255,255,255,.55); }
+    .cat-arrow {
+      display:inline-block; margin-left:4px;
+      transition:transform .25s;
+    }
+
+    /* ─── HOW IT WORKS (LIGHT) ─── */
+    #como {
+      background:var(--paper); color:var(--ink); padding:120px 60px;
+    }
+    #como .section-label { color:var(--orange); }
+    #como .section-title { color:var(--ink); }
+    #como .section-sub   { color:#666; }
+
+    .steps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+
+    .step {
+      background:var(--white); padding:48px 36px;
+      position:relative; overflow:hidden;
+      border:1px solid var(--border-l);
+      transition:transform .3s;
+    }
+    .step:first-child { border-radius:var(--radius-lg) 0 0 var(--radius-lg); }
+    .step:last-child  { border-radius:0 var(--radius-lg) var(--radius-lg) 0; }
+    .step:hover { transform:translateY(-6px); z-index:1; box-shadow:0 24px 48px rgba(0,0,0,.12); }
+
+    .step-num {
+      font-size:5rem; font-weight:900; letter-spacing:-4px;
+      color:rgba(0,0,0,.05); line-height:1;
+      position:absolute; top:24px; right:24px;
+    }
+    .step-icon {
+      width:54px; height:54px;
+      background:rgba(255,82,0,.1); border:1px solid rgba(255,82,0,.2);
+      border-radius:16px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.4rem; margin-bottom:24px;
+    }
+    .step-title { font-size:1.15rem; font-weight:800; color:var(--ink); margin-bottom:12px; }
+    .step-desc  { font-size:.9rem; color:#666; line-height:1.65; }
+
+    /* ─── PRODUCTS (DARK) ─── */
+    #productos { background:var(--ink2); padding:120px 60px; }
+
+    .products-top {
+      display:flex; align-items:flex-end; justify-content:space-between;
+      margin-bottom:60px; flex-wrap:wrap; gap:24px;
+    }
+
+    .products-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+
+    .pcard {
+      background:var(--ink3);
+      overflow:hidden; cursor:pointer;
+      transition:transform .35s cubic-bezier(.16,1,.3,1);
+      position:relative;
+    }
+    .pcard:hover { transform:translateY(-8px); z-index:1; box-shadow:0 32px 60px rgba(0,0,0,.6); }
+    .pcard:first-child { border-radius:var(--radius-lg) 0 0 0; }
+    .pcard:nth-child(3) { border-radius:0 var(--radius-lg) 0 0; }
+    .pcard:nth-child(7) { border-radius:0 0 0 var(--radius-lg); }
+    .pcard:last-child   { border-radius:0 0 var(--radius-lg) 0; }
+
+    .pcard-thumb {
+      width:100%; aspect-ratio:4/3;
+      background:var(--ink2);
+      display:flex; align-items:center; justify-content:center;
+      font-size:4rem; overflow:hidden;
+    }
+    .pcard-thumb img { width:100%; height:100%; object-fit:cover; }
+
+    .pcard-body { padding:24px 24px 28px; }
+    .pcard-cat {
+      font-size:.68rem; letter-spacing:2.5px; text-transform:uppercase;
+      color:var(--orange); font-weight:700; margin-bottom:8px;
+    }
+    .pcard-name { font-size:.98rem; font-weight:700; line-height:1.35; margin-bottom:18px; }
+    .pcard-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+
+    .pcard-old  { font-size:.75rem; color:var(--muted); text-decoration:line-through; display:block; }
+    .pcard-price{ font-size:1.25rem; font-weight:900; }
+    .pcard-range{ font-size:1rem; font-weight:800; }
+
+    .tag-deal {
+      background:var(--orange); color:var(--white);
+      padding:2px 8px; border-radius:50px;
+      font-size:.65rem; font-weight:700;
+      margin-left:5px; vertical-align:middle;
+    }
+    .tag-stars { color:#ffd700; font-size:.85rem; }
+
+    .pcard-btn {
+      background:transparent;
+      border:1px solid rgba(255,255,255,.18);
+      color:rgba(255,255,255,.75);
+      padding:8px 18px; border-radius:50px;
+      font-size:.8rem; font-weight:600;
+      white-space:nowrap; flex-shrink:0;
+      transition: background .2s, border-color .2s, color .2s;
+      text-decoration:none;
+    }
+    .pcard-btn:hover {
+      background:var(--orange); border-color:var(--orange); color:var(--white);
+    }
+
+    /* ─── CTA BAND (ORANGE) ─── */
+    #cta-band {
+      background:var(--orange);
+      padding:100px 60px;
+      display:grid; grid-template-columns:1fr auto; gap:48px;
+      align-items:center;
+    }
+    .cta-band-title {
+      font-size:clamp(2rem,4vw,3.2rem);
+      font-weight:900; letter-spacing:-1.5px; color:var(--white);
+      margin-bottom:12px;
+    }
+    .cta-band-sub  { color:rgba(255,255,255,.8); font-size:1.05rem; line-height:1.6; }
+    .btn-white {
+      background:var(--white); color:var(--orange);
+      padding:18px 44px; border-radius:50px;
+      font-weight:900; font-size:1rem; white-space:nowrap;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-white:hover { transform:translateY(-3px); box-shadow:0 12px 36px rgba(0,0,0,.25); }
+
+    /* ─── CONTACT (DARK) ─── */
+    #contacto { background:var(--ink); padding:120px 60px; }
+
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+
+    .contact-chips { display:flex; flex-direction:column; gap:22px; margin-top:8px; }
+    .chip {
+      display:flex; align-items:flex-start; gap:18px;
+      padding:22px; border-radius:var(--radius);
+      background:var(--ink2); border:1px solid var(--border-d);
+      transition:border-color .25s;
+    }
+    .chip:hover { border-color:rgba(255,82,0,.35); }
+    .chip-icon {
+      width:44px; height:44px; flex-shrink:0;
+      background:rgba(255,82,0,.1); border:1px solid rgba(255,82,0,.2);
+      border-radius:12px;
+      display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+    }
+    .chip-lbl { font-size:.7rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+    .chip-val { font-size:1rem; font-weight:700; }
+    .chip-val a { color:var(--white); transition:color .2s; }
+    .chip-val a:hover { color:var(--orange); }
+
+    /* FORM */
+    .contact-form {
+      background:var(--ink2); border:1px solid var(--border-d);
+      border-radius:var(--radius-lg); padding:44px;
+      display:flex; flex-direction:column; gap:18px;
+    }
+    .form-title { font-size:1.25rem; font-weight:800; margin-bottom:4px; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .fg { display:flex; flex-direction:column; gap:7px; }
+    .fg label { font-size:.78rem; font-weight:600; color:rgba(255,255,255,.55); letter-spacing:.3px; }
+    .fg input, .fg textarea, .fg select {
+      background:var(--ink3); border:1px solid var(--border-d);
+      color:var(--white); padding:14px 16px;
+      border-radius:10px; font-size:.92rem;
+      font-family:inherit; outline:none; resize:none;
+      transition:border-color .2s;
+      -webkit-appearance:none;
+    }
+    .fg input:focus, .fg textarea:focus, .fg select:focus { border-color:var(--orange); }
+    .fg input::placeholder, .fg textarea::placeholder { color:#3a3a3a; }
+    .fg select option { background:#1c1c1c; }
+    .form-btn {
+      background:var(--orange); color:var(--white);
+      border:none; padding:16px; border-radius:12px;
+      font-size:.98rem; font-weight:800;
+      cursor:pointer; font-family:inherit;
+      transition:background .2s, transform .15s;
+      margin-top:4px;
+    }
+    .form-btn:hover { background:#e04600; transform:translateY(-2px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background:#080808;
+      border-top:1px solid var(--border-d);
+      padding:72px 60px 44px;
+    }
+    .footer-top {
+      display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:56px;
+      margin-bottom:60px;
+    }
+    .footer-brand-desc {
+      color:var(--muted); font-size:.88rem;
+      line-height:1.75; margin-top:16px; max-width:270px;
+    }
+    .footer-contact-mini {
+      margin-top:24px; display:flex; flex-direction:column; gap:8px;
+    }
+    .footer-contact-mini a {
+      color:rgba(255,255,255,.4); font-size:.85rem;
+      transition:color .2s;
+    }
+    .footer-contact-mini a:hover { color:var(--white); }
+
+    .footer-col h4 {
+      font-size:.7rem; font-weight:700;
+      letter-spacing:2.5px; text-transform:uppercase;
+      color:rgba(255,255,255,.28); margin-bottom:22px;
+    }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:12px; }
+    .footer-col ul li a {
+      color:var(--muted); font-size:.88rem;
+      transition:color .2s;
+    }
+    .footer-col ul li a:hover { color:var(--white); }
+
+    .footer-bottom {
+      border-top:1px solid var(--border-d);
+      padding-top:28px;
+      display:flex; align-items:center; justify-content:space-between;
+      color:rgba(255,255,255,.22); font-size:.8rem; flex-wrap:wrap; gap:12px;
+    }
+    .footer-bottom a { color:rgba(255,255,255,.22); transition:color .2s; }
+    .footer-bottom a:hover { color:rgba(255,255,255,.55); }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity:0; transform:translateY(36px);
+      transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal.on { opacity:1; transform:translateY(0); }
+    .d1 { transition-delay:.07s; }
+    .d2 { transition-delay:.14s; }
+    .d3 { transition-delay:.21s; }
+    .d4 { transition-delay:.28s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width:1100px) {
+      #nav, #nav.solid { padding-left:36px; padding-right:36px; }
+      .trust-bar, #sobre, #categorias, #como, #productos, #cta-band, #contacto, footer { padding-left:36px; padding-right:36px; }
+      #sobre { grid-template-columns:1fr; }
+      .about-visual { display:none; }
+      .cat-grid, .steps-grid { grid-template-columns:repeat(2,1fr); }
+      .step:first-child { border-radius:var(--radius-lg) 0 0 0; }
+      .step:last-child { border-radius:0; }
+      .products-grid { grid-template-columns:repeat(2,1fr); }
+      .footer-top { grid-template-columns:1fr 1fr; }
+      #cta-band { grid-template-columns:1fr; }
+    }
+    @media (max-width:680px) {
+      #nav, #nav.solid { padding:14px 20px; }
+      .nav-links { display:none; }
+      .trust-bar { grid-template-columns:1fr 1fr; padding:36px 20px; }
+      #sobre, #categorias, #como, #productos, #cta-band, #contacto, footer { padding:72px 20px; }
+      .cat-grid, .steps-grid, .products-grid { grid-template-columns:1fr; }
+      .contact-grid { grid-template-columns:1fr; gap:40px; }
+      .row2 { grid-template-columns:1fr; }
+      .footer-top { grid-template-columns:1fr; gap:36px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════ NAV ════ -->
+<nav id="nav">
+  <a href="#" class="logo">TD<em>.</em>Prints</a>
+  <ul class="nav-links">
+    <li><a href="#categorias">Categorías</a></li>
+    <li><a href="#como">Cómo funciona</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="https://tdprints.es/tienda/" target="_blank" class="nav-cta">Tienda online →</a></li>
+  </ul>
+</nav>
+
+<!-- ════ HERO ════ -->
+<section id="hero">
+  <video id="hero-video" autoplay muted loop playsinline poster="assets/header.jpg">
+    <source src="assets/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-body">
+    <div class="hero-chip">
+      <span></span>
+      Impresión 3D &nbsp;·&nbsp; Almaraz, Cáceres
+    </div>
+    <h1 class="hero-title">Fabricamos<br>lo que <em>imaginas</em></h1>
+    <p class="hero-desc">
+      Piezas únicas en impresión 3D. Soportes para moto, recuerdos para bodas, bautizos y eventos. Todo a medida, todo con precisión.
+    </p>
+    <div class="hero-actions">
+      <a href="#productos" class="btn btn-orange">Ver productos</a>
+      <a href="#contacto" class="btn btn-outline">Pedir presupuesto</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-bar"></div>
+  </div>
+</section>
+
+<!-- ════ TRUST BAR ════ -->
+<div class="trust-bar">
+  <div class="trust-item reveal">
+    <div class="trust-icon">🎯</div>
+    <div>
+      <div class="trust-title">Diseño a medida</div>
+      <div class="trust-desc">Cada pieza adaptada exactamente a tus especificaciones</div>
+    </div>
+  </div>
+  <div class="trust-item reveal d1">
+    <div class="trust-icon">📍</div>
+    <div>
+      <div class="trust-title">Producción local</div>
+      <div class="trust-desc">Fabricado en Almaraz, Cáceres. Sin intermediarios</div>
+    </div>
+  </div>
+  <div class="trust-item reveal d2">
+    <div class="trust-icon">🔩</div>
+    <div>
+      <div class="trust-title">Calidad garantizada</div>
+      <div class="trust-desc">Materiales premium y acabados de nivel profesional</div>
+    </div>
+  </div>
+  <div class="trust-item reveal d3">
+    <div class="trust-icon">💬</div>
+    <div>
+      <div class="trust-title">Trato directo</div>
+      <div class="trust-desc">Hablas directamente con el fabricante, sin robots</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SOBRE (LIGHT) ════ -->
+<section id="sobre">
+  <div>
+    <p class="about-label reveal">Quiénes somos</p>
+    <h2 class="about-title reveal">La impresión 3D<br>al alcance de todos</h2>
+    <p class="about-text reveal">
+      Somos TD Prints, un taller de impresión 3D y personalización en Almaraz, Cáceres. Fabricamos piezas técnicas para motocicletas, artículos personalizados para eventos especiales y productos grabados con láser. Todo con la precisión y el cuidado de quien lo hace con las manos.
+    </p>
+    <div class="about-stats reveal">
+      <div class="stat-box">
+        <div class="stat-num">+18</div>
+        <div class="stat-lbl">Productos en catálogo</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">6</div>
+        <div class="stat-lbl">Categorías especializadas</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">5★</div>
+        <div class="stat-lbl">Valoración media</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">50%</div>
+        <div class="stat-lbl">Dto. primer pedido</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual reveal d2">
+    <img src="assets/imag1.jpg" alt="TD Prints taller">
+  </div>
+</section>
+
+<!-- ════ CATEGORÍAS (DARK) ════ -->
+<section id="categorias">
+  <div class="section-header">
+    <p class="section-label reveal">Especialidades</p>
+    <h2 class="section-title reveal">Qué podemos<br>hacer por ti</h2>
+    <p class="section-sub reveal">Desde soportes técnicos de precisión hasta recuerdos únicos para tus momentos más especiales.</p>
+  </div>
+
+  <div class="cat-grid">
+    <div class="cat-item reveal">
+      <span class="cat-emoji">🏍️</span>
+      <div class="cat-content">
+        <div class="cat-name">Soportes para Moto <span class="cat-arrow">→</span></div>
+        <div class="cat-count">GPS · Carplay · Móvil</div>
+      </div>
+    </div>
+    <div class="cat-item reveal d1">
+      <span class="cat-emoji">💍</span>
+      <div class="cat-content">
+        <div class="cat-name">Bodas <span class="cat-arrow">→</span></div>
+        <div class="cat-count">Libros de firmas · Detalles</div>
+      </div>
+    </div>
+    <div class="cat-item reveal d2">
+      <span class="cat-emoji">🎀</span>
+      <div class="cat-content">
+        <div class="cat-name">Bautizos <span class="cat-arrow">→</span></div>
+        <div class="cat-count">Recuerdos · Personalización</div>
+      </div>
+    </div>
+    <div class="cat-item reveal d1">
+      <span class="cat-emoji">🎉</span>
+      <div class="cat-content">
+        <div class="cat-name">Eventos <span class="cat-arrow">→</span></div>
+        <div class="cat-count">Cumpleaños · Empresas · Más</div>
+      </div>
+    </div>
+    <div class="cat-item reveal d2">
+      <span class="cat-emoji">👕</span>
+      <div class="cat-content">
+        <div class="cat-name">Camisetas <span class="cat-arrow">→</span></div>
+        <div class="cat-count">Serigrafía · Grupos · Equipos</div>
+      </div>
+    </div>
+    <div class="cat-item reveal d3">
+      <span class="cat-emoji">⚡</span>
+      <div class="cat-content">
+        <div class="cat-name">Grabado Láser <span class="cat-arrow">→</span></div>
+        <div class="cat-count">Madera · Metal · Precisión</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CÓMO FUNCIONA (LIGHT) ════ -->
+<section id="como">
+  <div class="section-header">
+    <p class="section-label reveal">Proceso</p>
+    <h2 class="section-title reveal" style="color:var(--ink)">Tres pasos para<br>tener tu pieza</h2>
+    <p class="section-sub reveal" style="color:#666">Sin complicaciones. Nos cuentas qué necesitas y nos encargamos del resto.</p>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-icon">💬</div>
+      <div class="step-title">Cuéntanos tu idea</div>
+      <p class="step-desc">Escríbenos por email o teléfono. Cuéntanos qué necesitas, para qué modelo o qué ocasión. Cuanto más detalle, mejor.</p>
+    </div>
+    <div class="step reveal d1">
+      <div class="step-num">02</div>
+      <div class="step-icon">🔩</div>
+      <div class="step-title">Lo fabricamos</div>
+      <p class="step-desc">Diseñamos y fabricamos tu pieza con impresión 3D o grabado láser. Materiales de calidad, acabado profesional.</p>
+    </div>
+    <div class="step reveal d2">
+      <div class="step-num">03</div>
+      <div class="step-icon">📦</div>
+      <div class="step-title">Recíbelo en casa</div>
+      <p class="step-desc">Te lo enviamos a donde quieras o puedes recogerlo en nuestro taller de Almaraz, Cáceres.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PRODUCTOS (DARK) ════ -->
+<section id="productos">
+  <div class="products-top">
+    <div>
+      <p class="section-label reveal">Catálogo</p>
+      <h2 class="section-title reveal">Productos<br>destacados</h2>
+    </div>
+    <a href="https://tdprints.es/tienda/" target="_blank" class="btn btn-outline reveal">Ver tienda completa →</a>
+  </div>
+
+  <div class="products-grid">
+
+    <div class="pcard reveal">
+      <div class="pcard-thumb" style="font-size:4rem">🏍️</div>
+      <div class="pcard-body">
+        <div class="pcard-cat">Soportes para Moto</div>
+        <div class="pcard-name">Adaptador Carplay Carpuride BMW RT 1200/1250</div>
+        <div class="pcard-foot">
+          <span class="pcard-range">27€ – 30€</span>
+          <a href="https://tdprints.es/tienda/" target="_blank" class="pcard-btn">Ver →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard reveal d1">
+      <div class="pcard-thumb" style="font-size:4rem">🏍️</div>
+      <div class="pcard-body">
+        <div class="pcard-cat">Soportes para Moto</div>
+        <div class="pcard-name">Soporte Aire <span class="tag-stars">★★★★★</span></div>
+        <div class="pcard-foot">
+          <span class="pcard-range">8€ – 45€</span>
+          <a href="https://tdprints.es/tienda/" target="_blank" class="pcard-btn">Ver →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard reveal d2">
+      <div class="pcard-thumb" style="font-size:4rem">🏍️</div>
+      <div class="pcard-body">
+        <div class="pcard-cat">Soportes para Moto</div>
+        <div class="pcard-name">Soporte Carplay BMW GT1600 <span class="tag-deal">-14%</span></div>
+        <div class="pcard-foot">
+          <div>
+            <span class="pcard-old">87€</span>
+            <span class="pcard-price">75€</span>
+          </div>
+          <a href="https://tdprints.es/tienda/" target="_blank" class="pcard-btn">Ver →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard reveal">
+      <div class="pcard-thumb" style="font-size:4rem">🏍️</div>
+      <div class="pcard-body">
+        <div class="pcard-cat">Soportes para Moto</div>
+        <div class="pcard-name">Adaptador KTM 790 Adventure 2024</div>
+        <div class="pcard-foot">
+          <span class="pcard-range">16€ – 20€</span>
+          <a href="https://tdprints.es/tienda/" target="_blank" class="pcard-btn">Ver →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard reveal d1">
+      <div class="pcard-thumb" style="font-size:4rem">🏍️</div>
+      <div class="pcard-body">
+        <div class="pcard-cat">Soportes para Moto</div>
+        <div class="pcard-name">Multi Soporte Móvil <span class="tag-deal">-11%</span></div>
+        <div class="pcard-foot">
+          <div>
+            <span class="pcard-old">70€</span>
+            <span class="pcard-price">62€</span>
+          </div>
+          <a href="https://tdprints.es/tienda/" target="_blank" class="pcard-btn">Ver →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard reveal d2">
+      <div class="pcard-thumb" style="font-size:4rem">💍</div>
+      <div class="pcard-body">
+        <div class="pcard-cat">Bodas</div>
+        <div class="pcard-name">Libros de Firmas Corazón</div>
+        <div class="pcard-foot">
+          <span class="pcard-range">35€ – 155€</span>
+          <a href="https://tdprints.es/tienda/" target="_blank" class="pcard-btn">Ver →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard reveal">
+      <div class="pcard-thumb" style="font-size:4rem">🎁</div>
+      <div class="pcard-body">
+        <div class="pcard-cat">Personalización</div>
+        <div class="pcard-name">Botella 700ml + Taza 325ml Personalizable</div>
+        <div class="pcard-foot">
+          <span class="pcard-price">26€</span>
+          <a href="https://tdprints.es/tienda/" target="_blank" class="pcard-btn">Ver →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard reveal d1">
+      <div class="pcard-thumb" style="font-size:4rem">🏍️</div>
+      <div class="pcard-body">
+        <div class="pcard-cat">Soportes para Moto</div>
+        <div class="pcard-name">Soporte Mini Aire <span class="tag-deal">-2%</span></div>
+        <div class="pcard-foot">
+          <div>
+            <span class="pcard-old">50€</span>
+            <span class="pcard-price">49€</span>
+          </div>
+          <a href="https://tdprints.es/tienda/" target="_blank" class="pcard-btn">Ver →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard reveal d2">
+      <div class="pcard-thumb" style="font-size:4rem">🏍️</div>
+      <div class="pcard-body">
+        <div class="pcard-cat">Soportes para Moto</div>
+        <div class="pcard-name">Soporte EXT</div>
+        <div class="pcard-foot">
+          <span class="pcard-range">12€ – 69€</span>
+          <a href="https://tdprints.es/tienda/" target="_blank" class="pcard-btn">Ver →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════ CTA BAND ════ -->
+<section id="cta-band">
+  <div class="reveal">
+    <h2 class="cta-band-title">50% de descuento<br>en tu primer pedido</h2>
+    <p class="cta-band-sub">Oferta especial para nuevos clientes. Pide tu primera pieza y llévate la mitad del precio.</p>
+  </div>
+  <a href="https://tdprints.es/tienda/" target="_blank" class="btn-white reveal d1">Aprovechar oferta →</a>
+</section>
+
+<!-- ════ CONTACTO (DARK) ════ -->
+<section id="contacto">
+  <div class="section-header">
+    <p class="section-label reveal">Hablemos</p>
+    <h2 class="section-title reveal">¿Tienes un proyecto?<br>Escríbenos</h2>
+    <p class="section-sub reveal">Presupuesto sin compromiso. Respondemos en menos de 24 horas.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div>
+      <div class="contact-chips">
+        <div class="chip reveal">
+          <div class="chip-icon">📞</div>
+          <div>
+            <div class="chip-lbl">Teléfono</div>
+            <div class="chip-val"><a href="tel:+34687081427">+34 687 081 427</a></div>
+          </div>
+        </div>
+        <div class="chip reveal d1">
+          <div class="chip-icon">✉️</div>
+          <div>
+            <div class="chip-lbl">Email</div>
+            <div class="chip-val"><a href="mailto:t3dprintscaceres@gmail.com">t3dprintscaceres@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="chip reveal d2">
+          <div class="chip-icon">📍</div>
+          <div>
+            <div class="chip-lbl">Ubicación</div>
+            <div class="chip-val">Almaraz, Cáceres</div>
+          </div>
+        </div>
+        <div class="chip reveal d3">
+          <div class="chip-icon">🛒</div>
+          <div>
+            <div class="chip-lbl">Tienda online</div>
+            <div class="chip-val"><a href="https://tdprints.es/tienda/" target="_blank">tdprints.es/tienda/</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal d1">
+      <div class="form-title">Envíanos un mensaje</div>
+      <div class="row2">
+        <div class="fg">
+          <label>Nombre</label>
+          <input type="text" placeholder="Tu nombre">
+        </div>
+        <div class="fg">
+          <label>Email</label>
+          <input type="email" placeholder="tu@email.com">
+        </div>
+      </div>
+      <div class="fg">
+        <label>Categoría</label>
+        <select>
+          <option value="" disabled selected>¿Qué necesitas?</option>
+          <option>Soportes para moto</option>
+          <option>Bodas</option>
+          <option>Bautizos</option>
+          <option>Eventos</option>
+          <option>Camisetas</option>
+          <option>Grabado láser</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Mensaje</label>
+        <textarea rows="5" placeholder="Cuéntanos tu proyecto con detalle..."></textarea>
+      </div>
+      <button class="form-btn">Enviar mensaje →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="logo">TD<em>.</em>Prints</a>
+      <p class="footer-brand-desc">
+        Taller de impresión 3D y personalización en Almaraz, Cáceres. Fabricamos a medida para particulares y empresas.
+      </p>
+      <div class="footer-contact-mini">
+        <a href="tel:+34687081427">+34 687 081 427</a>
+        <a href="mailto:t3dprintscaceres@gmail.com">t3dprintscaceres@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Categorías</h4>
+      <ul>
+        <li><a href="#categorias">Soportes para Moto</a></li>
+        <li><a href="#categorias">Bodas</a></li>
+        <li><a href="#categorias">Bautizos</a></li>
+        <li><a href="#categorias">Eventos</a></li>
+        <li><a href="#categorias">Camisetas</a></li>
+        <li><a href="#categorias">Grabado Láser</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="#sobre">Quiénes somos</a></li>
+        <li><a href="#como">Cómo funciona</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="https://tdprints.es/tienda/" target="_blank">Tienda online</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="tel:+34687081427">687 081 427</a></li>
+        <li><a href="mailto:t3dprintscaceres@gmail.com">Enviar email</a></li>
+        <li><a href="#">Almaraz, Cáceres</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 TD Prints · Todos los derechos reservados</span>
+    <span>Hecho con ♥ en Cáceres &nbsp;·&nbsp; <a href="https://tdprints.es">tdprints.es</a></span>
+  </div>
+</footer>
+
+<script>
+  /* ── NAV SOLID ON SCROLL ── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('solid', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ── SCROLL REVEAL ── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -48px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ── SMOOTH ANCHORS ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+
+</body>
+</html>
